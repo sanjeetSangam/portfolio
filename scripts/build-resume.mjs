@@ -34,7 +34,8 @@ function yearsSince(start, now = new Date()) {
 function renderHtml() {
   const { data, content } = matter(fs.readFileSync(SRC, 'utf8'));
   const body = marked.parse(content.replaceAll('{{years}}', String(yearsSince(data.careerStart))), { breaks: true });
-  const links = (data.links || []).map((l) => `<a href="${escape(l.url)}">${escape(l.label)}</a>`).join(' · ');
+  // Show the address itself, not just a label: ATS parsers and printed copies can't follow hyperlinks.
+  const links = (data.links || []).map((l) => `<a href="${escape(l.url)}">${escape(l.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>`).join(' · ');
   const contact = [data.email && `<a href="mailto:${escape(data.email)}">${escape(data.email)}</a>`, data.phone && escape(data.phone), data.location && escape(data.location)]
     .filter(Boolean)
     .join(' · ');
@@ -47,7 +48,7 @@ function renderHtml() {
 </head><body>
 <header>
   <div><h1>${escape(data.name)}</h1><div class="title">${escape(data.title)}</div></div>
-  <div class="contact">${contact}<br>${links}</div>
+  <div class="contact">${contact} · ${links}</div>
 </header>
 <main>${body}</main>
 </body></html>`;
