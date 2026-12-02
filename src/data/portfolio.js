@@ -16,7 +16,8 @@ export const portfolio = {
     title: 'Software Engineer',
     location: 'Gurugram',
     email: 'asanjeetsangam15@gmail.com',
-    resumeUrl: 'https://drive.google.com/file/d/1x9k4Xlm5WzUTcQpT95nS786HGFC_Z32q/view',
+    // Generated from resume/resume.md (npm run resume, or the "Build résumé PDF" GitHub Action).
+    resumeUrl: `${process.env.PUBLIC_URL}/Sanjeet-Kumar-Sangam-Resume.pdf`,
     careerStart: '2022-07',
     socials: [
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sanjeet-kumar-sangam-09097421a/' },

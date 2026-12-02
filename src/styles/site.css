@@ -37,7 +37,6 @@
 :root[data-font="editorial"] .copy h1{font-size:clamp(36px,4.2vw,58px)!important;line-height:1.14!important}
 :root[data-font="condensed"] .copy h1 em,:root[data-font="editorial"] .copy h1 em{padding-block:.02em}
 :root[data-font="editorial"] .copy h1 em,:root[data-font="editorial"] .sec-h h2 em{font-style:italic}
-:root[data-font="editorial"] .L-front{-webkit-text-stroke-width:1.5px}
 :root[data-font="grotesk"] :is(.L-back,.L-front,.end h2){font-weight:800!important;letter-spacing:-.05em!important}
 :root[data-font="grotesk"] :is(.copy h1,.sec-h h2,.case-copy h3,.xrow h4){font-weight:700!important;letter-spacing:-.035em!important}
 :root[data-font="condensed"] :is(.mark,.L-back,.L-front,.copy h1,.sec-h h2,.case-copy h3,.xrow h4,.xrow .dur,.end h2,.now-card h3,.g b,.xp-now h4,.xp-now .dur){font-weight:400!important;letter-spacing:0!important;text-transform:uppercase}
@@ -65,20 +64,20 @@ img,video{max-width:100%}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;background:var(--hero-glow),var(--hero-bg);color:var(--hero-fg);overflow:hidden;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);transition:background .4s,color .4s}
-.nav{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:28px}
+.nav{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px}
 .mark{font:900 20px/1 var(--f-disp);font-stretch:125%;letter-spacing:-.02em;text-decoration:none}
 .nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font:600 14px var(--f-body)}
 .nav ul a{text-decoration:none;opacity:.8}.nav ul a:hover{opacity:1}
 .navcv{font:600 14px var(--f-body);text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px;white-space:nowrap}
 @media (max-width:860px){.nav ul{display:none}}
 
-.stage{position:relative;height:clamp(660px,88vh,880px);margin-top:clamp(16px,4vw,56px);perspective:1100px}
+.stage{position:relative;height:clamp(660px,88vh,880px);margin-top:clamp(0px,1.2vw,16px);perspective:1100px}
 .rig{position:absolute;inset:0;transform-style:preserve-3d}
 .L{position:absolute;transform-style:preserve-3d}
 .L-back{left:0;right:0;top:0;text-align:center;font:900 clamp(110px,19vw,300px)/.8 var(--f-disp);font-stretch:112%;letter-spacing:-.045em;color:var(--hero-fg);transform:translateZ(-160px) scale(1.15);white-space:nowrap;user-select:none}
 .L-person{right:3%;bottom:0;height:100%;aspect-ratio:1/1;max-width:100%;transform:translateZ(30px)}
 .L-person img{width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(#000 80%,transparent 99%);mask-image:linear-gradient(#000 80%,transparent 99%)}
-.L-front{right:2%;bottom:3%;font:900 clamp(56px,9.5vw,160px)/.8 var(--f-disp);font-stretch:112%;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px var(--hero-fg);transform:translateZ(150px);white-space:nowrap;user-select:none;pointer-events:none}
+.L-front{right:2%;bottom:3%;font:900 clamp(56px,9.5vw,160px)/.8 var(--f-disp);font-stretch:112%;letter-spacing:-.04em;color:var(--hero-fg);transform:translateZ(150px);white-space:nowrap;user-select:none;pointer-events:none}
 .copy{position:absolute;left:0;bottom:48px;z-index:5;max-width:470px;display:flex;flex-direction:column;gap:20px}
 .copy .role{font:600 15px/1.3 var(--f-body)!important;color:var(--hero-fg)!important;opacity:.85}
 .copy h1{font:800 clamp(30px,3.4vw,46px)/1.06 var(--f-disp);letter-spacing:-.025em}
@@ -96,7 +95,7 @@ img,video{max-width:100%}
   .rig{position:relative;inset:auto;width:100%;aspect-ratio:1/1;max-height:560px;margin:0 auto}
   .L-person{left:0;right:0;margin:0 auto;height:100%}
   .L-back{top:5%;font-size:18.5vw;font-stretch:100%;transform:translateZ(-160px) scale(1.08)}
-  .L-front{left:0;right:0;text-align:center;bottom:3%;font-size:14vw;font-stretch:100%;-webkit-text-stroke-width:1.5px}
+  .L-front{left:0;right:0;text-align:center;bottom:3%;font-size:14vw;font-stretch:100%}
   .copy{position:relative;bottom:auto;padding-block:24px 40px;max-width:600px}
   .copy h1{font-size:clamp(28px,7vw,40px)}
 }
