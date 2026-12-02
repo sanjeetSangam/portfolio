@@ -8,6 +8,7 @@ on:
     paths:
       - 'resume/**'
       - 'scripts/build-resume.mjs'
+      - '.github/workflows/resume.yml'
   schedule:
     - cron: '0 3 1 * *'
   workflow_dispatch:
@@ -25,9 +26,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Node 24 ships npm 11, the same npm that writes package-lock.json locally;
+      # npm 10 (Node 20) rejects this lockfile's optional yaml@2 peer from Tailwind.
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - run: npm ci --no-audit --no-fund
