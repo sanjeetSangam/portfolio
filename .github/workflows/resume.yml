@@ -1,0 +1,53 @@
+name: Build résumé PDF
+
+# Rebuilds public/Sanjeet-Kumar-Sangam-Resume.pdf from resume/resume.md and commits it.
+# Runs when the résumé source changes, on the 1st of every month (so "X+ years" stays current),
+# and on demand from the Actions tab.
+on:
+  push:
+    paths:
+      - 'resume/**'
+      - 'scripts/build-resume.mjs'
+      - '.github/workflows/resume.yml'
+  schedule:
+    - cron: '0 3 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: resume-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Node 24 ships npm 11, the same npm that writes package-lock.json locally;
+      # npm 10 (Node 20) rejects this lockfile's optional yaml@2 peer from Tailwind.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Build PDF
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: npm run resume
+
+      - name: Commit PDF if it changed
+        run: |
+          if git diff --quiet -- public/Sanjeet-Kumar-Sangam-Resume.pdf; then
+            echo "Résumé unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add public/Sanjeet-Kumar-Sangam-Resume.pdf
+          git commit -m "chore(resume): rebuild résumé PDF"
+          git push
