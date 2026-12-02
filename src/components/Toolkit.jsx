@@ -7,9 +7,9 @@ export function Toolkit() {
         <div className="sec-h">
           <div>
             <span className="eyebrow">Toolkit</span>
-            <h2>What I work with.</h2>
+            <h2>Day-to-day stack.</h2>
           </div>
-          <p>Grouped by where I use it day to day.</p>
+          <p>Grouped by where each tool gets used.</p>
         </div>
         <div className="skills">
           {portfolio.toolkit.map((g) => (

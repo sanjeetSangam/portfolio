@@ -27,15 +27,15 @@ export const portfolio = {
   },
 
   hero: {
-    headline: 'I build accessible web products, and',
-    headlineHighlight: 'ship my own software.',
+    headline: 'Building accessible web products,',
+    headlineHighlight: 'and shipping original software.',
     intro:
       "Full-stack engineer at Think Future Technologies. Creator of VellaMotion, a desktop app for video editors that's live on the Microsoft Store.",
   },
 
   glance: [
     { label: 'Experience', value: '{years}', note: 'Shipping production React apps since 2022' },
-    { label: 'Shipped product', value: 'VellaMotion', note: 'My own desktop app, live on Microsoft Store' },
+    { label: 'Shipped product', value: 'VellaMotion', note: 'Self-built desktop app, live on Microsoft Store' },
     { label: 'Specialty', value: 'Accessible React', note: 'React, Next.js, TypeScript, WCAG' },
     { label: 'Also comfortable with', value: 'Full stack', note: 'FastAPI, Supabase, MongoDB, Docker' },
   ],
@@ -48,9 +48,9 @@ export const portfolio = {
       where: 'Gurugram',
       start: '2024-12',
       end: null,
-      summary: 'Web accessibility (WCAG) for enterprise React apps: audits, fixes and accessible components.',
+      summary: 'Web accessibility (WCAG) for enterprise React apps: around 1,000 accessibility issues resolved so far.',
       description:
-        'I make large enterprise React apps usable for everyone: I audit them against WCAG, fix what fails, and build accessible components the rest of the team reuses. I also ship regular product features in the same codebases.',
+        'Making large enterprise React apps usable for everyone: auditing them against WCAG, fixing what fails (around 1,000 accessibility issues resolved so far) and building accessible components the rest of the team reuses, alongside regular product feature work.',
     },
     {
       company: 'Codinova Technologies',
@@ -76,13 +76,13 @@ export const portfolio = {
 
   work: {
     heading: ['Two products,', 'both in production.'],
-    intro: 'One I founded and sell on the Microsoft Store, one built for contractors who run real sites with it.',
+    intro: 'A self-built desktop app sold on the Microsoft Store, and an ERP that contractors run real sites with.',
     vellamotion: {
       meta: 'Live on Microsoft Store · Windows 10/11 · Premiere Pro panel',
       facts: [
         ['Problem', 'A parallax shot from a still photo takes an editor about an hour by hand.'],
         ['Solution', 'One click: on-device ML splits the photo into depth layers and puts an animated shot on the Premiere timeline. Also animates newspapers and charts.'],
-        ['I built', 'The desktop app, the Premiere UXP panel, the ML pipeline, licensing and checkout, store packaging, and the website.'],
+        ['Built', 'The desktop app, the Premiere UXP panel, the ML pipeline, licensing and checkout, store packaging, and the website.'],
         ['Status', 'Live with its first active users. Free, Pro and subscription tiers.'],
       ],
       builtWith: 'On-device ML, Premiere UXP, Windows · MSIX, Polar checkout',
@@ -94,7 +94,7 @@ export const portfolio = {
       facts: [
         ['Problem', 'Contractors track labour, wages, advances and site costs in paper registers that never add up.'],
         ['Solution', 'A construction ERP: daily attendance drives wages automatically, every expense is categorised, and budget vs. actual is always visible.'],
-        ['I built', 'Product design, the React front end, the Supabase data model and auth, and PDF site reports.'],
+        ['Built', 'Product design, the React front end, the Supabase data model and auth, and PDF site reports.'],
       ],
       builtWith: 'React 19, Supabase, Tailwind v4, React Router 7, jsPDF',
       liveUrl: 'https://thekedar.gharbnao.in/',
@@ -110,6 +110,6 @@ export const portfolio = {
 
   contact: {
     eyebrow: 'Hiring for frontend or full-stack?',
-    text: "I'm looking for a team that cares about accessible, well-built products. I reply within a day.",
+    text: 'Open to teams that care about accessible, well-built products. Usually replies within a day.',
   },
 };

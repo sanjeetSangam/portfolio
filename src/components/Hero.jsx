@@ -111,7 +111,7 @@ export function Hero() {
               <p>{hero.intro}</p>
               <div className="cta">
                 <a className="btn solid" href="#work">
-                  See my work →
+                  See the work →
                 </a>
                 <a className="btn ghost" href={person.resumeUrl} target="_blank" rel="noreferrer">
                   Download résumé
