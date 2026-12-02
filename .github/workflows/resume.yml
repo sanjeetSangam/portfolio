@@ -26,8 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Node 24 ships npm 11, the same npm that writes package-lock.json locally;
-      # npm 10 (Node 20) rejects this lockfile's optional yaml@2 peer from Tailwind.
+      # Node 24 (npm 11) matches local development; the lockfile also installs cleanly with npm 10.
       - uses: actions/setup-node@v4
         with:
           node-version: 24

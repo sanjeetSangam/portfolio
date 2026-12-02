@@ -1,83 +1,63 @@
-# Sanjeet Kumar Sangam | Senior Software Architect & DevOps Lead
+# Sanjeet Kumar Sangam · Portfolio
 
-![Portfolio Status](https://img.shields.io/badge/Status-Elite_Architect-3B82F6?style=for-the-badge)
-![Tech Stack](https://img.shields.io/badge/Stack-React_|_Tailwind_|_Framer-60A5FA?style=for-the-badge)
-![Design](https://img.shields.io/badge/Design-Studio_Minimalist-1E293B?style=for-the-badge)
+Source for [sanjeetapp.com](https://www.sanjeetapp.com/): a single-page portfolio for a software engineer working on accessible React products, plus the generated résumé PDF.
 
-A world-class, design-centric engineering showcase built with a **"Studio Minimalist"** aesthetic. This portfolio is engineered for high-performance visual symmetry, surgical information density, and professional social branding.
+## What's on the page
 
----
+- **Hero**: a magazine-style layout where the name sits on depth layers behind and in front of a cut-out portrait. The layers tilt with the cursor, the same depth idea VellaMotion uses.
+- **At a glance**: the current role and four short facts.
+- **Work**: two case studies.
+  - **VellaMotion**: a Premiere-style window playing the app's real output clips.
+  - **Thekedar**: an interactive replica of the dashboard, where you can log an expense or mark attendance.
+- **Experience**, **Toolkit** and **Contact**, plus a sticky section bar that appears after the hero.
 
-## 🏗️ Architectural Philosophy
+## Run it locally
 
-The **"Studio Minimalist"** experience focuses on **Architectural Symmetry** and **Surgical Density**:
-- **Symmetry-First Layout**: Globally center-aligned headings and symmetrical component grids for an intentional, premium feel.
-- **Neutral Core**: A sophisticated steel-and-navy palette designed to let technical expertise and project results take center stage.
-- **Modern Dividers**: Short, 2px centered visual separators purely for mobile rhythm and vertical segmentation.
-
-### **The Profile**
-<div align="center">
-  <img src="./src/assets/mine/pc.webp" width="200" style="border-radius: 50%; border: 4px solid #3B82F6;" alt="Sanjeet Kumar Sangam Logo"/>
-  <p align="center"><i>Engineering production-grade, high-availability ecosystems.</i></p>
-</div>
-
----
-
-## 💎 Surgical Engineering (Featured Projects)
-
-### **Thekedar Dashboard**
-![Thekedar Showcase](./src/assets/thekedar.png)
-*Managing complex construction ecosystems with a focused technical architecture.*
-
-### **GharBnao Localization**
-![GharBnao Showcase](./src/assets/gharbnao.png)
-*High-performance bilingual digital products focused on accessibility and UX.*
-
----
-
-## 🧩 Intelligent Icon & Color System
-
-<div align="center">
-  <img src="./src/assets/react.png" width="40" />&nbsp;&nbsp;
-  <img src="./src/assets/node.png" width="40" />&nbsp;&nbsp;
-  <img src="./src/assets/typescript.png" width="40" />&nbsp;&nbsp;
-  <img src="./src/assets/javascript.png" width="40" />&nbsp;&nbsp;
-  <img src="./src/assets/redux.png" width="40" />
-</div>
-
-### **Visual Tech Identity**
-- **Unique Iconography**: Each technology has a distinct visual identifier to eliminate ambiguity in a label-free desktop UI.
-- **Architectural Colors**: Icons use 60% saturation by default to maintain the minimal vibe, popping into 100% brand vibrancy on hover.
-- **Theme Guard (Accessibility)**: A dynamic contrast system that flips low-visibility icons (e.g., Next.js, GitHub) to high-contrast dark variants in Light Mode.
-
----
-
-## 🛠️ Technical Stack
-
-- **Core**: React 18, Tailwind CSS
-- **Animations**: Framer Motion (for high-fidelity transitions)
-- **Icons**: Lucide Icons, React Icons (Custom Brand Mapping)
-- **State Management**: Zustand (for Theme & UI State)
-- **SEO**: Fully optimized OpenGraph & Social Cards
-
-## 📁 Project Structure Overview
-
-```text
-├── public/                 # Static assets & SEO manifest.json
-├── src/
-│   ├── assets/             # Raw project mockups & tech iconography
-│   ├── components/
-│   │   ├── ui/             # Core UI components (Symmetry controllers)
-│   ├── data/
-│   │   └── portfolio.js    # Single-source-of-truth for all content
-│   ├── pages/              # Architectural section modules
-│   └── App.js              # Entry point
+```bash
+npm install
+npm start          # http://localhost:3000
+npm run build      # production build in build/
 ```
 
-## 👨‍💻 Author
+## Editing content
 
-**Sanjeet Kumar Sangam**
-- [LinkedIn Profile](https://linkedin.com/in/sanjeet-sangam)
-- [GitHub Profile](https://github.com/sanjeet-sangam)
+All site content lives in [`src/data/portfolio.js`](src/data/portfolio.js): roles, case-study text, toolkit and contact details.
 
-*Engineered with technical excellence and design precision.* 👋🏗️✨
+- **Experience never goes stale.** Each role has a `start` and `end` (`'YYYY-MM'`, `end: null` for the current one). The "4+ years" figures and each role's duration are calculated from those dates in [`src/lib/experience.js`](src/lib/experience.js).
+- **Look:** `theme.palette` (`sun`, `night`, `studio`) and `theme.font` (`editorial`, `grotesk`, `condensed`, `poster`) switch the colour palette and font pairing defined in [`src/styles/site.css`](src/styles/site.css). Fonts other than `editorial` also need their Google Fonts family added to `public/index.html`.
+
+## Résumé
+
+The résumé is generated from Markdown, so the PDF on the site always matches one source file.
+
+1. Edit [`resume/resume.md`](resume/resume.md). Contact details and links are in the front matter, and `{{years}}` is filled in from `careerStart`. Print styles are in [`resume/resume.css`](resume/resume.css).
+2. Run `npm run resume` to build `public/Sanjeet-Kumar-Sangam-Resume.pdf` with your local Chrome (set `CHROME_PATH` if Chrome isn't in the usual place).
+3. Or just push: the [Build résumé PDF](.github/workflows/resume.yml) workflow rebuilds and commits the PDF whenever `resume/` changes, on the 1st of each month (so the years stay current), and on demand from the Actions tab.
+
+Every Résumé button on the site links to that PDF.
+
+## Project layout
+
+```text
+public/
+  media/vellamotion/        VellaMotion demo clips, posters and panel screenshot
+  Sanjeet-Kumar-Sangam-Resume.pdf   generated résumé
+resume/                     résumé source (Markdown) and print styles
+scripts/build-resume.mjs    Markdown → PDF via headless Chrome
+src/
+  assets/hero/              pre-rendered portrait cut-outs (yellow and dark palettes)
+  components/               page sections (Hero, TopBar, Glance, Work, Experience, Toolkit, Contact)
+  data/portfolio.js         all site content
+  lib/                      experience maths and motion hooks
+  styles/site.css           all styles, palettes and font pairings
+```
+
+## Stack
+
+React 18 (Create React App) with plain CSS. No UI or animation libraries; the motion is small hand-written hooks that respect `prefers-reduced-motion`.
+
+## Links
+
+- [LinkedIn](https://www.linkedin.com/in/sanjeet-kumar-sangam-09097421a/)
+- [GitHub](https://github.com/sanjeetSangam)
+- [VellaMotion](https://vellamotion.com)
