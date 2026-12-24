@@ -31,7 +31,7 @@ export const portfolio = {
     { label: 'Experience', value: '{years}', note: 'Shipping production React apps since 2022' },
     { label: 'Shipped product', value: 'VellaMotion', note: 'Self-built desktop app, live on Microsoft Store' },
     { label: 'Specialty', value: 'Accessible React', note: 'React, Next.js, TypeScript, WCAG' },
-    { label: 'Also comfortable with', value: 'Full stack', note: 'FastAPI, Supabase, MongoDB, Docker' },
+    { label: 'Also comfortable with', value: 'Full stack', note: 'Salesforce (Apex, LWC), FastAPI, Supabase, Docker' },
   ],
 
   roles: [
@@ -59,12 +59,12 @@ export const portfolio = {
     {
       company: 'DemandFarm',
       title: 'Product Solution Engineer',
-      focus: 'Salesforce · Enterprise SaaS · Account Planner',
+      focus: 'Salesforce (Apex, LWC) · Account Planner',
       where: 'Pune',
       start: '2022-07',
       end: '2024-06',
       description:
-        'Around two years of Salesforce development and feature work on Account Planner Enterprise, including the full comments system with tagging for the review and main apps, plus parameter-driven components and data visualisations.',
+        'Around two years of Salesforce development with Apex, SOQL, Lightning Web Components (LWC), Aura and Visualforce, and feature work on Account Planner Enterprise, including the full comments system with tagging for the review and main apps, plus parameter-driven components and data visualisations.',
     },
   ],
 
@@ -96,8 +96,8 @@ export const portfolio = {
   },
 
   toolkit: [
-    { group: 'Frontend', items: ['React · Next.js', 'TypeScript', 'React Native', 'Tailwind CSS', 'WCAG · ARIA'] },
-    { group: 'Backend', items: ['Node.js · Express', 'Python · FastAPI', 'GraphQL · Socket.io', 'MongoDB · Supabase', 'Salesforce'] },
+    { group: 'Frontend', items: ['React · Next.js', 'TypeScript', 'React Native', 'Tailwind CSS', 'WCAG · ARIA', 'Salesforce LWC · Aura'] },
+    { group: 'Backend', items: ['Node.js · Express', 'Python · FastAPI', 'GraphQL · Socket.io', 'MongoDB · Supabase', 'Apex · SOQL'] },
     { group: 'DevOps', items: ['Google Cloud (GCP)', 'Docker · Compose', 'GitHub Actions', 'Linux · Bash', 'Caddy · Netlify'] },
     { group: 'Desktop & media', items: ['Premiere Pro UXP', 'On-device ML', 'After Effects', 'Blender', 'Figma'] },
   ],
