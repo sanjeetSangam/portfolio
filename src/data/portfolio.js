@@ -3,11 +3,6 @@
 // so nothing here needs updating as time passes. Set `end: null` for the current role.
 
 export const portfolio = {
-  // palette: 'sun' | 'night' | 'studio'
-  // font: 'editorial' | 'grotesk' | 'condensed' | 'poster'
-  // Fonts other than 'editorial' also need their Google Fonts family added in public/index.html.
-  theme: { palette: 'sun', font: 'editorial' },
-
   person: {
     name: 'Sanjeet Kumar Sangam',
     firstName: 'Sanjeet',
@@ -27,10 +22,9 @@ export const portfolio = {
   },
 
   hero: {
-    headline: 'Building accessible web products,',
-    headlineHighlight: 'and shipping original software.',
+    headline: 'Building accessible web products, and shipping original software.',
     intro:
-      "Full-stack engineer at Think Future Technologies. Creator of VellaMotion, a desktop app for video editors that's live on the Microsoft Store.",
+      "Creator of VellaMotion, a desktop app for video editors that's live on the Microsoft Store.",
   },
 
   glance: [
@@ -75,7 +69,7 @@ export const portfolio = {
   ],
 
   work: {
-    heading: ['Two products,', 'both in production.'],
+    heading: 'Two products, both in production',
     intro: 'A self-built desktop app sold on the Microsoft Store, and an ERP that contractors run real sites with.',
     vellamotion: {
       meta: 'Live on Microsoft Store · Windows 10/11 · Premiere Pro panel',

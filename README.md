@@ -4,7 +4,7 @@ Source for [sanjeetapp.com](https://www.sanjeetapp.com/): a single-page portfoli
 
 ## What's on the page
 
-- **Hero**: a magazine-style layout where the name sits on depth layers behind and in front of a cut-out portrait. The layers tilt with the cursor, the same depth idea VellaMotion uses.
+- **Hero**: name, role and links beside a cut-out portrait that shifts slightly with the cursor.
 - **At a glance**: the current role and four short facts.
 - **Work**: two case studies.
   - **VellaMotion**: a Premiere-style window playing the app's real output clips.
@@ -24,7 +24,7 @@ npm run build      # production build in build/
 All site content lives in [`src/data/portfolio.js`](src/data/portfolio.js): roles, case-study text, toolkit and contact details.
 
 - **Experience never goes stale.** Each role has a `start` and `end` (`'YYYY-MM'`, `end: null` for the current one). The "4+ years" figures and each role's duration are calculated from those dates in [`src/lib/experience.js`](src/lib/experience.js).
-- **Look:** `theme.palette` (`sun`, `night`, `studio`) and `theme.font` (`editorial`, `grotesk`, `condensed`, `poster`) switch the colour palette and font pairing defined in [`src/styles/site.css`](src/styles/site.css). Fonts other than `editorial` also need their Google Fonts family added to `public/index.html`.
+- **Look:** colours and spacing are variables at the top of [`src/styles/site.css`](src/styles/site.css): one light theme with a single blue accent, and one spacing scale (`--s1` to `--s7`). The typeface is Lexend, designed to make text easier to read.
 
 ## Résumé
 
@@ -45,11 +45,11 @@ public/
 resume/                     résumé source (Markdown) and print styles
 scripts/build-resume.mjs    Markdown → PDF via headless Chrome
 src/
-  assets/hero/              pre-rendered portrait cut-outs (yellow and dark palettes)
+  assets/hero/              pre-rendered portrait cut-out
   components/               page sections (Hero, TopBar, Glance, Work, Experience, Toolkit, Contact)
   data/portfolio.js         all site content
   lib/                      experience maths and motion hooks
-  styles/site.css           all styles, palettes and font pairings
+  styles/site.css           all styles, colours and the spacing scale
 ```
 
 ## Stack

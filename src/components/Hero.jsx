@@ -2,8 +2,7 @@ import { useEffect, useRef } from 'react';
 import { portfolio } from '../data/portfolio';
 import { yearsSince } from '../lib/experience';
 import { useReducedMotion } from '../lib/motion';
-import portraitSun from '../assets/hero/portrait-cutout.webp';
-import portraitDark from '../assets/hero/portrait-cutout-dark.webp';
+import portrait from '../assets/hero/portrait-cutout.webp';
 
 const NAV = [
   ['#work', 'Work'],
@@ -12,59 +11,52 @@ const NAV = [
   ['#contact', 'Contact'],
 ];
 
-// The name sits on depth layers behind and in front of the cut-out portrait.
-// The rig follows the cursor (or drifts slowly when idle) and eases back as you scroll.
-function useDepthRig(stageRef, rigRef) {
+// The portrait and the disc behind it drift apart slightly with the cursor, which gives a sense of depth.
+function useDepth(ref) {
   const reduced = useReducedMotion();
   useEffect(() => {
-    const stage = stageRef.current;
-    const rig = rigRef.current;
-    if (!stage || !rig || reduced) {
-      if (rig) rig.style.transform = '';
-      return undefined;
-    }
-    let target = { x: 0, y: 0 };
+    const el = ref.current;
+    if (!el || reduced) return undefined;
+    const target = { x: 0, y: 0 };
     const eased = { x: 0, y: 0 };
-    let hovering = false;
     let frame = 0;
-    const start = performance.now();
-
+    const tick = () => {
+      eased.x += (target.x - eased.x) * 0.08;
+      eased.y += (target.y - eased.y) * 0.08;
+      el.style.setProperty('--mx', eased.x.toFixed(4));
+      el.style.setProperty('--my', eased.y.toFixed(4));
+      const settled = Math.abs(target.x - eased.x) + Math.abs(target.y - eased.y) < 0.002;
+      frame = settled ? 0 : requestAnimationFrame(tick);
+    };
+    const wake = () => {
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
     const onMove = (e) => {
-      const b = stage.getBoundingClientRect();
-      target = { x: (e.clientX - b.left) / b.width - 0.5, y: (e.clientY - b.top) / b.height - 0.5 };
-      hovering = true;
+      const b = el.getBoundingClientRect();
+      target.x = (e.clientX - b.left) / b.width - 0.5;
+      target.y = (e.clientY - b.top) / b.height - 0.5;
+      wake();
     };
     const onLeave = () => {
-      hovering = false;
+      target.x = 0;
+      target.y = 0;
+      wake();
     };
-    const tick = (t) => {
-      frame = requestAnimationFrame(tick);
-      const idle = (t - start) / 1000;
-      const ax = hovering ? target.x : Math.sin(idle * 0.5) * 0.12;
-      const ay = hovering ? target.y : Math.cos(idle * 0.4) * 0.06;
-      eased.x += (ax - eased.x) * 0.07;
-      eased.y += (ay - eased.y) * 0.07;
-      const s = Math.min(1, window.scrollY / 600);
-      rig.style.transform = `translateZ(${-s * 120}px) rotateY(${eased.x * 16}deg) rotateX(${-eased.y * 10 + s * 6}deg) translateY(${s * 40}px)`;
-    };
-    stage.addEventListener('pointermove', onMove);
-    stage.addEventListener('pointerleave', onLeave);
-    frame = requestAnimationFrame(tick);
+    el.addEventListener('pointermove', onMove);
+    el.addEventListener('pointerleave', onLeave);
     return () => {
       cancelAnimationFrame(frame);
-      stage.removeEventListener('pointermove', onMove);
-      stage.removeEventListener('pointerleave', onLeave);
+      el.removeEventListener('pointermove', onMove);
+      el.removeEventListener('pointerleave', onLeave);
     };
-  }, [stageRef, rigRef, reduced]);
+  }, [ref, reduced]);
 }
 
 export function Hero() {
-  const { person, hero, roles, theme } = portfolio;
+  const { person, hero, roles } = portfolio;
   const current = roles.find((r) => !r.end);
   const stageRef = useRef(null);
-  const rigRef = useRef(null);
-  useDepthRig(stageRef, rigRef);
-  const portrait = theme.palette === 'sun' ? portraitSun : portraitDark;
+  useDepth(stageRef);
 
   return (
     <header className="hero">
@@ -88,35 +80,31 @@ export function Hero() {
         </div>
       </div>
       <div className="gut" id="top">
-        <div className="col" style={{ position: 'relative' }}>
+        <div className="col">
           <div className="stage" ref={stageRef}>
-            <div className="rig" ref={rigRef}>
-              <div className="L L-back" aria-hidden="true">
-                {person.firstName.toUpperCase()}
-              </div>
-              <div className="L L-person">
-                <img src={portrait} alt={`Portrait of ${person.name}`} width="1200" height="1200" fetchpriority="high" />
-              </div>
-              <div className="L L-front" aria-hidden="true">
-                {person.lastName.toUpperCase()}
-              </div>
-            </div>
             <div className="copy">
+              <h1>
+                {person.firstName}{' '}
+                <br />
+                {person.lastName}
+              </h1>
               <p className="role">
                 {person.title} at <b>{current.company}</b> · {yearsSince(person.careerStart)}+ years
               </p>
-              <h1>
-                {hero.headline} <em>{hero.headlineHighlight}</em>
-              </h1>
-              <p>{hero.intro}</p>
+              <p className="lead">{hero.headline}</p>
+              <p className="intro">{hero.intro}</p>
               <div className="cta">
-                <a className="btn solid" href="#work">
-                  See the work →
+                <a className="btn acc" href="#work">
+                  See the work
                 </a>
-                <a className="btn ghost" href={person.resumeUrl} target="_blank" rel="noreferrer">
+                <a className="btn line" href={person.resumeUrl} target="_blank" rel="noreferrer">
                   Download résumé
                 </a>
               </div>
+            </div>
+            <div className="portrait">
+              <div className="disc" aria-hidden="true" />
+              <img src={portrait} alt={`Portrait of ${person.name}`} width="1200" height="1200" fetchpriority="high" />
             </div>
           </div>
         </div>

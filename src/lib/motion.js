@@ -35,8 +35,8 @@ export function useScrollTilt(ref, direction = 1) {
       const vh = window.innerHeight;
       if (box.bottom < 0 || box.top > vh) return;
       const p = Math.min(1, Math.max(0, 1 - (box.top + box.height / 2 - vh / 2) / (vh * 0.8)));
-      el.style.setProperty('--rx', `${(1 - p) * 10}deg`);
-      el.style.setProperty('--ry', `${direction * (1 - p) * 14}deg`);
+      el.style.setProperty('--rx', `${(1 - p) * 5}deg`);
+      el.style.setProperty('--ry', `${direction * (1 - p) * 3}deg`);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);

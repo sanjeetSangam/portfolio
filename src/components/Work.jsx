@@ -2,16 +2,33 @@ import { portfolio } from '../data/portfolio';
 import { VellaWindow } from './VellaWindow';
 import { ThekedarDemo } from './ThekedarDemo';
 
-function Facts({ facts }) {
+// Title and links, then the product at full width, then the facts in columns below it.
+function CaseStudy({ id, title, icon, project, links, children }) {
   return (
-    <dl className="pb">
-      {facts.map(([term, text]) => (
-        <div key={term} style={{ display: 'contents' }}>
-          <dt>{term}</dt>
-          <dd>{text}</dd>
+    <article className="case" id={id}>
+      <div className="case-top">
+        <div>
+          <div className="case-title">
+            {icon && <img src={icon} alt="" width="52" height="52" />}
+            <h3>{title}</h3>
+          </div>
+          <p className="meta">{project.meta}</p>
         </div>
-      ))}
-    </dl>
+        <div className="cta">{links}</div>
+      </div>
+      {children}
+      <dl className="facts">
+        {project.facts.map(([term, text]) => (
+          <div key={term}>
+            <dt>{term}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="built">
+        <span>Built with</span> {project.builtWith}
+      </p>
+    </article>
   );
 }
 
@@ -21,56 +38,42 @@ export function Work() {
     <section className="sec gut band" id="work">
       <div className="col">
         <div className="sec-h">
-          <div>
-            <span className="eyebrow">Work</span>
-            <h2>
-              {heading[0]}
-              <br />
-              {heading[1]}
-            </h2>
-          </div>
+          <span className="eyebrow">Work</span>
+          <h2>{heading}</h2>
           <p>{intro}</p>
         </div>
 
-        <article className="case" id="vellamotion">
-          <div className="case-copy">
-            <p className="meta">{vm.meta}</p>
-            <div className="case-title">
-              <img src={`${process.env.PUBLIC_URL}/media/vellamotion/icon.png`} alt="" width="56" height="56" />
-              <h3>VellaMotion</h3>
-            </div>
-            <Facts facts={vm.facts} />
-            <p className="built">
-              <span>Built with</span> {vm.builtWith}
-            </p>
-            <div className="cta">
+        <CaseStudy
+          id="vellamotion"
+          title="VellaMotion"
+          icon={`${process.env.PUBLIC_URL}/media/vellamotion/icon.png`}
+          project={vm}
+          links={
+            <>
               <a className="btn acc" href={vm.storeUrl} target="_blank" rel="noreferrer">
                 Get it on Microsoft Store
               </a>
               <a className="btn line" href={vm.siteUrl} target="_blank" rel="noreferrer">
-                vellamotion.com ↗
+                Visit website
               </a>
-            </div>
-          </div>
+            </>
+          }
+        >
           <VellaWindow />
-        </article>
+        </CaseStudy>
 
-        <article className="case flip" id="thekedar">
-          <div className="case-copy">
-            <p className="meta">{tk.meta}</p>
-            <h3>Thekedar</h3>
-            <Facts facts={tk.facts} />
-            <p className="built">
-              <span>Built with</span> {tk.builtWith}
-            </p>
-            <div className="cta">
-              <a className="btn acc" href={tk.liveUrl} target="_blank" rel="noreferrer">
-                Open live app ↗
-              </a>
-            </div>
-          </div>
+        <CaseStudy
+          id="thekedar"
+          title="Thekedar"
+          project={tk}
+          links={
+            <a className="btn acc" href={tk.liveUrl} target="_blank" rel="noreferrer">
+              Open live app
+            </a>
+          }
+        >
           <ThekedarDemo />
-        </article>
+        </CaseStudy>
       </div>
     </section>
   );
