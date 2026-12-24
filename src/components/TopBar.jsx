@@ -48,7 +48,8 @@ export function TopBar() {
           <a className="tb-name" href="#top" tabIndex={tab}>
             {person.firstName} {person.lastName}
             <span>
-              {person.title} · {current.company}
+              <em>{person.title} · </em>
+              {current.company}
             </span>
           </a>
           <nav className="tb-links" aria-label="Sections">

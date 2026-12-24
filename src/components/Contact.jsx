@@ -25,32 +25,30 @@ export function Contact() {
     <footer className="end gut" id="contact">
       <div className="col">
         <span className="eyebrow">{contact.eyebrow}</span>
-        <h2>
-          Let's
-          <br />
-          talk.
-        </h2>
+        <h2>Let's talk.</h2>
         <p>{contact.text}</p>
-        <div className="mail">
-          <a href={`mailto:${person.email}`} style={{ textDecoration: 'none' }}>
-            <code ref={mailRef}>{person.email}</code>
-          </a>
-          <button className="btn solid" type="button" onClick={copy}>
+        <a className="email" ref={mailRef} href={`mailto:${person.email}`}>
+          {person.email}
+        </a>
+        <div className="cta">
+          <button className="btn acc" type="button" onClick={copy}>
             {label}
           </button>
-          <a className="btn ghost" href={person.resumeUrl} target="_blank" rel="noreferrer">
-            Résumé (PDF)
+          <a className="btn line" href={person.resumeUrl} target="_blank" rel="noreferrer">
+            Download résumé
           </a>
         </div>
         <div className="foot">
-          <span>
+          <nav aria-label="Profiles">
             {person.socials.map((s) => (
               <a key={s.label} href={s.href} target="_blank" rel="noreferrer">
                 {s.label}
               </a>
             ))}
+          </nav>
+          <span>
+            © {new Date().getFullYear()} {person.firstName} {person.lastName}
           </span>
-          <span>© {new Date().getFullYear()} {person.firstName} {person.lastName}</span>
         </div>
       </div>
     </footer>

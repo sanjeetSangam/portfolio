@@ -3,11 +3,6 @@
 // so nothing here needs updating as time passes. Set `end: null` for the current role.
 
 export const portfolio = {
-  // palette: 'sun' | 'night' | 'studio'
-  // font: 'editorial' | 'grotesk' | 'condensed' | 'poster'
-  // Fonts other than 'editorial' also need their Google Fonts family added in public/index.html.
-  theme: { palette: 'sun', font: 'editorial' },
-
   person: {
     name: 'Sanjeet Kumar Sangam',
     firstName: 'Sanjeet',
@@ -27,10 +22,9 @@ export const portfolio = {
   },
 
   hero: {
-    headline: 'Building accessible web products,',
-    headlineHighlight: 'and shipping original software.',
+    headline: 'Building accessible web products, and shipping original software.',
     intro:
-      "Full-stack engineer at Think Future Technologies. Creator of VellaMotion, a desktop app for video editors that's live on the Microsoft Store.",
+      "Creator of VellaMotion, a desktop app for video editors that's live on the Microsoft Store.",
   },
 
   glance: [
@@ -65,17 +59,17 @@ export const portfolio = {
     {
       company: 'DemandFarm',
       title: 'Product Solution Engineer',
-      focus: 'Enterprise SaaS · Account Planner',
+      focus: 'Salesforce · Enterprise SaaS · Account Planner',
       where: 'Pune',
       start: '2022-07',
       end: '2024-06',
       description:
-        'Designed and built features for Account Planner Enterprise, including the full comments system with tagging for the review and main apps, plus parameter-driven components and data visualisations.',
+        'Around two years of Salesforce development and feature work on Account Planner Enterprise, including the full comments system with tagging for the review and main apps, plus parameter-driven components and data visualisations.',
     },
   ],
 
   work: {
-    heading: ['Two products,', 'both in production.'],
+    heading: 'Two products, both in production',
     intro: 'A self-built desktop app sold on the Microsoft Store, and an ERP that contractors run real sites with.',
     vellamotion: {
       meta: 'Live on Microsoft Store · Windows 10/11 · Premiere Pro panel',
@@ -103,7 +97,7 @@ export const portfolio = {
 
   toolkit: [
     { group: 'Frontend', items: ['React · Next.js', 'TypeScript', 'React Native', 'Tailwind CSS', 'WCAG · ARIA'] },
-    { group: 'Backend', items: ['Node.js · Express', 'Python · FastAPI', 'GraphQL', 'MongoDB · Supabase', 'Socket.io'] },
+    { group: 'Backend', items: ['Node.js · Express', 'Python · FastAPI', 'GraphQL · Socket.io', 'MongoDB · Supabase', 'Salesforce'] },
     { group: 'DevOps', items: ['Google Cloud (GCP)', 'Docker · Compose', 'GitHub Actions', 'Linux · Bash', 'Caddy · Netlify'] },
     { group: 'Desktop & media', items: ['Premiere Pro UXP', 'On-device ML', 'After Effects', 'Blender', 'Figma'] },
   ],
