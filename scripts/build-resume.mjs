@@ -1,6 +1,8 @@
 // Builds the résumé PDF from resume/resume.md.
-//   npm run resume
+//   npm run resume              skips the build when the content hasn't changed
+//   npm run resume -- --force   always rebuilds
 // Uses an installed Chrome/Chromium (set CHROME_PATH to override the lookup).
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,6 +14,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(root, 'resume', 'resume.md');
 const CSS = path.join(root, 'resume', 'resume.css');
 const OUT = path.join(root, 'public', 'Sanjeet-Kumar-Sangam-Resume.pdf');
+// Fingerprint of the HTML the committed PDF was made from. Chrome stamps every PDF with the time,
+// so the PDF bytes can't tell us whether the content changed; this can (years of experience included).
+const STAMP = path.join(root, 'resume', '.pdf-source.sha256');
 
 const CHROME_CANDIDATES = [
   process.env.CHROME_PATH,
@@ -55,6 +60,14 @@ function renderHtml() {
 }
 
 async function main() {
+  const html = renderHtml();
+  const hash = crypto.createHash('sha256').update(html).digest('hex');
+  const builtFrom = fs.existsSync(STAMP) ? fs.readFileSync(STAMP, 'utf8').trim() : '';
+  if (!process.argv.includes('--force') && fs.existsSync(OUT) && builtFrom === hash) {
+    console.log('Résumé content unchanged, PDF is up to date.');
+    return;
+  }
+
   const executablePath = CHROME_CANDIDATES.find((p) => fs.existsSync(p));
   if (!executablePath) {
     console.error('No Chrome or Chromium found. Install Chrome or set CHROME_PATH.');
@@ -63,9 +76,10 @@ async function main() {
   const browser = await puppeteer.launch({ executablePath, headless: true, args: ['--no-sandbox'] });
   try {
     const page = await browser.newPage();
-    await page.setContent(renderHtml(), { waitUntil: 'networkidle0', timeout: 60000 });
+    await page.setContent(html, { waitUntil: 'networkidle0', timeout: 60000 });
     await page.evaluateHandle('document.fonts.ready');
     await page.pdf({ path: OUT, format: 'A4', printBackground: true, preferCSSPageSize: true });
+    fs.writeFileSync(STAMP, `${hash}\n`);
     const pages = (fs.readFileSync(OUT, 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
     console.log(`Wrote ${path.relative(root, OUT)} (${pages} page${pages === 1 ? '' : 's'})`);
   } finally {

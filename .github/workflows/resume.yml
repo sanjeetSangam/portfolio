@@ -1,6 +1,8 @@
 name: Build résumé PDF
 
-# Rebuilds public/Sanjeet-Kumar-Sangam-Resume.pdf from resume/resume.md and commits it.
+# Rebuilds public/Sanjeet-Kumar-Sangam-Resume.pdf from resume/resume.md when its content changed.
+# On a feature branch the PDF is committed to that branch. main only accepts pull requests, so there
+# the job opens one (branch chore/rebuild-resume-pdf) for you to merge.
 # Runs when the résumé source changes, on the 1st of every month (so "X+ years" stays current),
 # and on demand from the Actions tab.
 on:
@@ -15,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: resume-${{ github.ref }}
@@ -39,14 +42,32 @@ jobs:
           CHROME_PATH: /usr/bin/google-chrome
         run: npm run resume
 
-      - name: Commit PDF if it changed
+      - name: Save the PDF if it changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: main
+          PR_BRANCH: chore/rebuild-resume-pdf
         run: |
-          if git diff --quiet -- public/Sanjeet-Kumar-Sangam-Resume.pdf; then
+          git add public/Sanjeet-Kumar-Sangam-Resume.pdf resume/.pdf-source.sha256
+          if git diff --cached --quiet; then
             echo "Résumé unchanged."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add public/Sanjeet-Kumar-Sangam-Resume.pdf
           git commit -m "chore(resume): rebuild résumé PDF"
-          git push
+
+          if [ "$GITHUB_REF_NAME" != "$DEFAULT_BRANCH" ]; then
+            git push
+            exit 0
+          fi
+
+          # Only this job writes to PR_BRANCH, so replacing it is safe.
+          git push --force origin "HEAD:refs/heads/$PR_BRANCH"
+          if [ -n "$(gh pr list --head "$PR_BRANCH" --base "$DEFAULT_BRANCH" --state open --json number --jq '.[].number')" ]; then
+            echo "Updated the open résumé pull request."
+          else
+            gh pr create --base "$DEFAULT_BRANCH" --head "$PR_BRANCH" \
+              --title "chore(resume): rebuild résumé PDF" \
+              --body "The résumé content changed (for example, the years of experience went up), so the PDF was rebuilt. Merge this to update the résumé on the site."
+          fi
