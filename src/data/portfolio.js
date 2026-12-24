@@ -65,12 +65,12 @@ export const portfolio = {
     {
       company: 'DemandFarm',
       title: 'Product Solution Engineer',
-      focus: 'Enterprise SaaS · Account Planner',
+      focus: 'Salesforce · Enterprise SaaS · Account Planner',
       where: 'Pune',
       start: '2022-07',
       end: '2024-06',
       description:
-        'Designed and built features for Account Planner Enterprise, including the full comments system with tagging for the review and main apps, plus parameter-driven components and data visualisations.',
+        'Around two years of Salesforce development and feature work on Account Planner Enterprise, including the full comments system with tagging for the review and main apps, plus parameter-driven components and data visualisations.',
     },
   ],
 
@@ -103,7 +103,7 @@ export const portfolio = {
 
   toolkit: [
     { group: 'Frontend', items: ['React · Next.js', 'TypeScript', 'React Native', 'Tailwind CSS', 'WCAG · ARIA'] },
-    { group: 'Backend', items: ['Node.js · Express', 'Python · FastAPI', 'GraphQL', 'MongoDB · Supabase', 'Socket.io'] },
+    { group: 'Backend', items: ['Node.js · Express', 'Python · FastAPI', 'GraphQL · Socket.io', 'MongoDB · Supabase', 'Salesforce'] },
     { group: 'DevOps', items: ['Google Cloud (GCP)', 'Docker · Compose', 'GitHub Actions', 'Linux · Bash', 'Caddy · Netlify'] },
     { group: 'Desktop & media', items: ['Premiere Pro UXP', 'On-device ML', 'After Effects', 'Blender', 'Figma'] },
   ],

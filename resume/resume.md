@@ -41,9 +41,9 @@ Software engineer with {{years}}+ years building production React and Next.js ap
 
 <span class="when">Jul 2022 – Jun 2024 · Pune, Maharashtra</span>
 
-- Designed and built features for Account Planner Enterprise, a key-account planning product for large sales teams.
+- Around 2 years of Salesforce development, designing and building features for Account Planner Enterprise, which large sales teams use to plan their key accounts.
 - Built the complete comments system, including custom tagging, for both the review and main applications.
-- Introduced parameter-driven components that adapt to customer configuration, and built data visualizations with third-party chart libraries.
+- Introduced parameter-driven components that adapt to customer configuration, and built data visualizations.
 
 ## Projects
 
@@ -63,7 +63,7 @@ Software engineer with {{years}}+ years building production React and Next.js ap
 
 **Frontend:** React, Next.js, TypeScript, JavaScript, Redux, React Native, Tailwind CSS, HTML, CSS
 **Accessibility:** WCAG 2.x, ARIA, accessibility audits and remediation
-**Backend:** Node.js, Express, Python, FastAPI, GraphQL, MongoDB, MySQL, Supabase, Socket.io
+**Backend:** Node.js, Express, Python, FastAPI, GraphQL, MongoDB, MySQL, Supabase, Socket.io, Salesforce
 **Cloud & DevOps:** Google Cloud Platform (GCP), Git, Docker, GitHub Actions (CI/CD), Linux, Netlify
 **Desktop & media:** Premiere Pro UXP, After Effects, Blender, Figma
 
