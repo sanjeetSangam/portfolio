@@ -104,7 +104,7 @@ export const portfolio = {
   toolkit: [
     { group: 'Frontend', items: ['React · Next.js', 'TypeScript', 'React Native', 'Tailwind CSS', 'WCAG · ARIA'] },
     { group: 'Backend', items: ['Node.js · Express', 'Python · FastAPI', 'GraphQL', 'MongoDB · Supabase', 'Socket.io'] },
-    { group: 'DevOps', items: ['Docker · Compose', 'GitHub Actions', 'Caddy', 'Linux · Bash', 'Netlify'] },
+    { group: 'DevOps', items: ['Google Cloud (GCP)', 'Docker · Compose', 'GitHub Actions', 'Linux · Bash', 'Caddy · Netlify'] },
     { group: 'Desktop & media', items: ['Premiere Pro UXP', 'On-device ML', 'After Effects', 'Blender', 'Figma'] },
   ],
 

@@ -64,8 +64,8 @@ Software engineer with {{years}}+ years building production React and Next.js ap
 **Frontend:** React, Next.js, TypeScript, JavaScript, Redux, React Native, Tailwind CSS, HTML, CSS
 **Accessibility:** WCAG 2.x, ARIA, accessibility audits and remediation
 **Backend:** Node.js, Express, Python, FastAPI, GraphQL, MongoDB, MySQL, Supabase, Socket.io
-**Tools & DevOps:** Git, Docker, GitHub Actions (CI/CD), Linux, Netlify, Figma
-**Desktop & media:** Premiere Pro UXP, After Effects, Blender
+**Cloud & DevOps:** Google Cloud Platform (GCP), Git, Docker, GitHub Actions (CI/CD), Linux, Netlify
+**Desktop & media:** Premiere Pro UXP, After Effects, Blender, Figma
 
 ## Education
 
