@@ -31,8 +31,8 @@ All site content lives in [`src/data/portfolio.js`](src/data/portfolio.js): role
 The résumé is generated from Markdown, so the PDF on the site always matches one source file.
 
 1. Edit [`resume/resume.md`](resume/resume.md). Contact details and links are in the front matter, and `{{years}}` is filled in from `careerStart`. Print styles are in [`resume/resume.css`](resume/resume.css).
-2. Run `npm run resume` to build `public/Sanjeet-Kumar-Sangam-Resume.pdf` with your local Chrome (set `CHROME_PATH` if Chrome isn't in the usual place).
-3. Or just push: the [Build résumé PDF](.github/workflows/resume.yml) workflow rebuilds and commits the PDF whenever `resume/` changes, on the 1st of each month (so the years stay current), and on demand from the Actions tab.
+2. Run `npm run resume` to build `public/Sanjeet-Kumar-Sangam-Resume.pdf` with your local Chrome (set `CHROME_PATH` if Chrome isn't in the usual place). It skips the build when nothing changed; add `-- --force` to rebuild anyway.
+3. Or just push: the [Build résumé PDF](.github/workflows/resume.yml) workflow runs whenever `resume/` changes, on the 1st of each month (so the years stay current), and on demand from the Actions tab. If the content changed, it commits the new PDF to your branch; on `main`, which only accepts pull requests, it opens one for you to merge.
 
 Every Résumé button on the site links to that PDF.
 
