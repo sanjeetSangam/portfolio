@@ -32,7 +32,7 @@ export function Experience() {
         <div className="sec-h">
           <span className="eyebrow">Experience</span>
           <h2>{yearsSince(person.careerStart)}+ years of shipping software</h2>
-          <p>From enterprise SaaS to accessibility engineering, building products that real teams rely on every day.</p>
+          <p>From Salesforce development to accessibility engineering, building products that real teams rely on every day.</p>
         </div>
         {roles.map((role) => (
           <Role key={role.company} role={role} />

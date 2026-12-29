@@ -22,16 +22,16 @@ export const portfolio = {
   },
 
   hero: {
-    headline: 'Building accessible web products, and shipping original software.',
+    headline: 'Salesforce and React developer for enterprise software.',
     intro:
-      "Creator of VellaMotion, a desktop app for video editors that's live on the Microsoft Store.",
+      'Two years of Salesforce development with Apex, SOQL and Lightning Web Components, followed by accessible React apps for large enterprises.',
   },
 
   glance: [
-    { label: 'Experience', value: '{years}', note: 'Shipping production React apps since 2022' },
+    { label: 'Experience', value: '{years}', note: 'Shipping production software since 2022' },
+    { label: 'Salesforce', value: '2 years', note: 'Apex, SOQL, LWC, Aura, Visualforce' },
+    { label: 'Frontend', value: 'Accessible React', note: 'React, Next.js, TypeScript, WCAG' },
     { label: 'Shipped product', value: 'VellaMotion', note: 'Self-built desktop app, live on Microsoft Store' },
-    { label: 'Specialty', value: 'Accessible React', note: 'React, Next.js, TypeScript, WCAG' },
-    { label: 'Also comfortable with', value: 'Full stack', note: 'Salesforce (Apex, LWC), FastAPI, Supabase, Docker' },
   ],
 
   roles: [
@@ -96,14 +96,14 @@ export const portfolio = {
   },
 
   toolkit: [
-    { group: 'Frontend', items: ['React · Next.js', 'TypeScript', 'React Native', 'Tailwind CSS', 'WCAG · ARIA', 'Salesforce LWC · Aura'] },
-    { group: 'Backend', items: ['Node.js · Express', 'Python · FastAPI', 'GraphQL · Socket.io', 'MongoDB · Supabase', 'Apex · SOQL'] },
-    { group: 'DevOps', items: ['Google Cloud (GCP)', 'Docker · Compose', 'GitHub Actions', 'Linux · Bash', 'Caddy · Netlify'] },
-    { group: 'Desktop & media', items: ['Premiere Pro UXP', 'On-device ML', 'After Effects', 'Blender', 'Figma'] },
+    { group: 'Salesforce', items: ['Apex', 'SOQL', 'Lightning (LWC)', 'Aura', 'Visualforce'] },
+    { group: 'Frontend', items: ['React · Next.js', 'TypeScript', 'React Native', 'Tailwind CSS', 'WCAG · ARIA'] },
+    { group: 'Backend', items: ['Node.js · Express', 'Python · FastAPI', 'GraphQL · Socket.io', 'MongoDB · Supabase'] },
+    { group: 'DevOps & tools', items: ['Google Cloud (GCP)', 'Docker · Compose', 'GitHub Actions', 'Linux · Bash', 'Figma'] },
   ],
 
   contact: {
-    eyebrow: 'Hiring for frontend or full-stack?',
-    text: 'Open to teams that care about accessible, well-built products. Usually replies within a day.',
+    eyebrow: 'Hiring for Salesforce or frontend?',
+    text: 'Open to Salesforce, React and full-stack roles on well-built products. Usually replies within a day.',
   },
 };

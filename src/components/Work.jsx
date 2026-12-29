@@ -38,7 +38,7 @@ export function Work() {
     <section className="sec gut band" id="work">
       <div className="col">
         <div className="sec-h">
-          <span className="eyebrow">Work</span>
+          <span className="eyebrow">Projects</span>
           <h2>{heading}</h2>
           <p>{intro}</p>
         </div>

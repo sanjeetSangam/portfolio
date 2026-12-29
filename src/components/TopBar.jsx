@@ -3,7 +3,7 @@ import { portfolio } from '../data/portfolio';
 
 const SECTIONS = [
   ['glance', 'Overview'],
-  ['work', 'Work'],
+  ['work', 'Projects'],
   ['experience', 'Experience'],
   ['toolkit', 'Toolkit'],
   ['contact', 'Contact'],

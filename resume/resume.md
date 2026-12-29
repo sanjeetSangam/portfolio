@@ -3,7 +3,7 @@
 # public/Sanjeet-Kumar-Sangam-Resume.pdf from it (and once a month, so the
 # years of experience stay current). Run `npm run resume` to build it locally.
 name: Sanjeet Kumar Sangam
-title: Software Engineer · Frontend & Accessibility (React, Next.js, Salesforce LWC)
+title: Software Engineer · Salesforce (Apex, LWC) & Full Stack
 location: Gurugram, Haryana, India
 email: asanjeetsangam15@gmail.com
 phone: '+91 9006079833' # delete this line to hide the phone number
@@ -19,7 +19,7 @@ links:
 
 ## Summary
 
-Software engineer with {{years}}+ years building production React and Next.js applications, specializing in web accessibility (WCAG) for enterprise products, with ~1,000 issues resolved. Also works across the stack (Node.js, FastAPI, Supabase, Salesforce) and built VellaMotion, a desktop app for video editors, solo on the Microsoft Store.
+Software engineer with {{years}}+ years of experience, including 2 years of Salesforce development (Apex, SOQL, LWC, Aura, Visualforce) on DemandFarm's Account Planner Enterprise. Now builds accessible React and Next.js applications, with ~1,000 accessibility (WCAG) issues resolved. Also built VellaMotion, live on the Microsoft Store.
 
 ## Experience
 
@@ -41,7 +41,7 @@ Software engineer with {{years}}+ years building production React and Next.js ap
 
 <span class="when">Jul 2022 – Jun 2024 · Pune, Maharashtra</span>
 
-- Around 2 years of Salesforce development (Apex, LWC), building features for Account Planner Enterprise, which large sales teams use to plan their key accounts.
+- 2 years of Salesforce development with Apex, SOQL, LWC, Aura and Visualforce, building features for Account Planner Enterprise, which large sales teams use to plan their key accounts.
 - Built the complete comments system, including custom tagging, for both the review and main applications.
 - Introduced parameter-driven components that adapt to customer configuration, and built data visualizations.
 
@@ -61,10 +61,10 @@ Software engineer with {{years}}+ years building production React and Next.js ap
 
 ## Skills
 
+**Salesforce:** Apex, SOQL, Lightning Web Components (LWC), Aura, Visualforce
 **Frontend:** React, Next.js, TypeScript, JavaScript, Redux, React Native, Tailwind CSS, HTML, CSS
 **Accessibility:** WCAG 2.x, ARIA, accessibility audits and remediation
 **Backend:** Node.js, Express, Python, FastAPI, GraphQL, MongoDB, MySQL, Supabase, Socket.io
-**Salesforce:** Apex, SOQL, Lightning Web Components (LWC), Aura, Visualforce
 **Cloud & DevOps:** Google Cloud Platform (GCP), Git, Docker, GitHub Actions (CI/CD), Linux, Netlify
 **Desktop & media:** Premiere Pro UXP, After Effects, Blender, Figma
 
