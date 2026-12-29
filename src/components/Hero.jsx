@@ -5,7 +5,7 @@ import { useReducedMotion } from '../lib/motion';
 import portrait from '../assets/hero/portrait-cutout.webp';
 
 const NAV = [
-  ['#work', 'Work'],
+  ['#work', 'Projects'],
   ['#experience', 'Experience'],
   ['#toolkit', 'Toolkit'],
   ['#contact', 'Contact'],
@@ -94,8 +94,8 @@ export function Hero() {
               <p className="lead">{hero.headline}</p>
               <p className="intro">{hero.intro}</p>
               <div className="cta">
-                <a className="btn acc" href="#work">
-                  See the work
+                <a className="btn acc" href="#experience">
+                  See experience
                 </a>
                 <a className="btn line" href={person.resumeUrl} target="_blank" rel="noreferrer">
                   Download résumé

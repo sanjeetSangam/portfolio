@@ -6,7 +6,7 @@ export function Toolkit() {
       <div className="col">
         <div className="sec-h">
           <span className="eyebrow">Toolkit</span>
-          <h2>Day-to-day stack</h2>
+          <h2>Tools and platforms</h2>
         </div>
         <div className="skills">
           {portfolio.toolkit.map((g) => (
